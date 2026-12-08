@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - Elegance Trims</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+      crossorigin="anonymous"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #fff6ec;
+        color: #2b1a12;
+      }
+
+      .about-section {
+        padding: 80px 20px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(180deg, #fff6ec 0%, #ffecef 100%);
+      }
+      .about-section::before {
+        content: "";
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 200px;
+        height: 200px;
+        background: #f5c86b;
+        opacity: 0.18;
+        border-radius: 50%;
+      }
+      .about-container {
+        max-width: 1180px;
+        margin: auto;
+        display: flex;
+        gap: 60px;
+        align-items: center;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 2;
+      }
+
+      .about-images {
+        flex: 1;
+        min-width: 330px;
+        position: relative;
+      }
+      .main-img-wrap {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+        border: 8px solid #fff;
+      }
+      .main-img-wrap img {
+        width: 100%;
+        height: 520px;
+        object-fit: cover;
+        display: block;
+      }
+      .main-img-wrap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          transparent 60%,
+          rgba(201, 74, 106, 0.25)
+        );
+      }
+      .float-card {
+        position: absolute;
+        bottom: 25px;
+        left: 25px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        padding: 14px 18px;
+        border-radius: 14px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+      .float-card .icon {
+        width: 48px;
+        height: 48px;
+        background: #d94f6b;
+        color: #fff;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+      }
+      .float-card h4 {
+        font-size: 16px;
+        color: #2b1a12;
+      }
+      .float-card p {
+        font-size: 13px;
+        color: #888;
+      }
+
+      .owner-img-box {
+        position: absolute;
+        bottom: -28px;
+        right: -12px;
+        background: #fff;
+        padding: 8px;
+        border-radius: 18px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+        text-align: center;
+        width: 185px;
+      }
+      .owner-img-box img {
+        width: 100%;
+        height: 195px;
+        object-fit: cover;
+        border-radius: 13px;
+      }
+      .owner-img-box h5 {
+        font-size: 14px;
+        margin-top: 7px;
+        color: #d94f6b;
+      }
+      .owner-img-box span {
+        font-size: 11px;
+        color: #999;
+        letter-spacing: 1px;
+      }
+      .sinc-badge {
+        position: absolute;
+        top: -18px;
+        left: -12px;
+        background: #c69a2e;
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 13px;
+        box-shadow: 0 8px 20px rgba(198, 154, 46, 0.4);
+        transform: rotate(-3deg);
+      }
+
+      .about-text {
+        flex: 1.05;
+        min-width: 330px;
+      }
+      .about-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #fff;
+        color: #d94f6b;
+        font-weight: 700;
+        letter-spacing: 2px;
+        font-size: 12px;
+        padding: 8px 16px;
+        border-radius: 30px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+        border: 1px solid #f5c86b;
+      }
+      .about-text h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 44px;
+        line-height: 1.15;
+        margin: 16px 0 8px;
+        color: #1f1a17;
+      }
+      .about-text h2 span {
+        color: #d94f6b;
+        font-style: italic;
+      }
+      .about-text h2 em {
+        color: #c69a2e;
+        font-style: italic;
+      }
+      .tagline {
+        color: #c69a2e;
+        font-weight: 600;
+        font-size: 15px;
+        margin-bottom: 16px;
+      }
+      .about-text p {
+        color: #5d5650;
+        line-height: 1.8;
+        font-size: 15.5px;
+        margin-bottom: 12px;
+      }
+      .about-text p b {
+        color: #2b1a12;
+      }
+
+      .about-features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .feature {
+        background: #fff;
+        padding: 13px 14px;
+        border-radius: 13px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-weight: 600;
+        font-size: 14px;
+        color: #333;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border-left: 4px solid #d94f6b;
+      }
+      .feature:nth-child(2),
+      .feature:nth-child(4) {
+        border-left-color: #c69a2e;
+      }
+      .feature i {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        background: #ffecef;
+        color: #d94f6b;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+      }
+
+      .owner-row {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: #fff;
+        padding: 13px 16px;
+        border-radius: 14px;
+        margin: 10px 0 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+      .owner-row img {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #f5c86b;
+      }
+      .owner-row h4 {
+        font-size: 17px;
+        color: #1f1a17;
+      }
+      .owner-row p {
+        font-size: 12.5px;
+        margin: 0;
+        color: #999;
+      }
+      .owner-row .sign {
+        margin-left: auto;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 20px;
+        color: #c69a2e;
+      }
+
+      .btn-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn-pink {
+        background: #d94f6b;
+        color: #fff;
+        padding: 14px 28px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        box-shadow: 0 10px 20px rgba(217, 79, 107, 0.3);
+      }
+      .btn-gold {
+        background: #c69a2e;
+        color: #fff;
+        padding: 14px 28px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .btn-pink:hover,
+      .btn-gold:hover {
+        transform: translateY(-2px);
+      }
+
+      @media (max-width: 820px) {
+        .about-container {
+          flex-direction: column;
+          gap: 70px;
+        }
+        .about-text h2 {
+          font-size: 32px;
+        }
+        .main-img-wrap img {
+          height: 380px;
+        }
+        .owner-img-box {
+          right: 8px;
+          width: 160px;
+        }
+        .owner-img-box img {
+          height: 165px;
+        }
+      }
+      .ila-footer {
+        background: rgb(39, 34, 34);
+        color: #ffffff;
+        padding: 60px 7% 20px;
+        font-family: "Poppins", sans-serif;
+        margin-top: 27px;
+        font-size: 13px;
+        font-weight: bold;
+      }
+
+      .footer-container {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1.2fr 1.3fr;
+        gap: 40px;
+        max-width: 1250px;
+        margin: auto;
+      }
+
+      .footer-col h2 {
+        font-size: 40px;
+        color: #e83e60;
+        margin-bottom: 5px;
+      }
+
+      .footer-col h3 {
+        font-size: 22px;
+        font-weight: 600;
+        color: #e83e60;
+        margin-bottom: 22px;
+      }
+
+      .footer-col p {
+        font-size: 17px;
+        line-height: 1.5;
+        color: #dfd6d6;
+      }
+
+      .footer-col .tagline {
+        color: #dfd6d6;
+        font-size: 16px;
+        margin-bottom: 15px;
+      }
+
+      .footer-col ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .footer-col ul li {
+        margin-bottom: 12px;
+      }
+
+      .footer-col ul li a {
+        color: #dfd6d6;
+        text-decoration: none;
+        font-size: 15px;
+        transition: 0.3s;
+      }
+
+      .footer-col ul li a:hover {
+        color: #e83e60;
+        padding-left: 6px;
+      }
+
+      .footer-bottom {
+        max-width: 1250px;
+        margin: 45px auto 0;
+        padding-top: 20px;
+        border-top: 1px solid #66504b;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .footer-bottom p {
+        font-size: 16px;
+        color: #e83e60;
+      }
+
+      @media (max-width: 900px) {
+        .footer-container {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 550px) {
+        .ila-footer {
+          padding: 40px 6% 20px;
+        }
+
+        .footer-container {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav
+      class="navbar"
+      data-bs-theme="light"
+      aria-label="Elegance Trims navbar"
+      style="
+        background-color: transparent;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 10px 0;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+      "
+    >
+      <div class="container-fluid px-4 px-lg-5">
+        <a
+          class="navbar-brand fw-bold m-0"
+          href="#home"
+          style="
+            color: rgb(220, 62, 89);
+            letter-spacing: 3px;
+            font-size: 20px;
+            margin-left: 10px;
+          "
+        >
+          ELEGANCE TRIMS
+        </a>
+
+        <button
+          class="btn-icon navbar-toggler ms-auto"
+          style="
+            color: black;
+            background-color: #eeaeb1;
+            border-radius: 10%;
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+          "
+          type="button"
+          data-bs-toggle="drawer"
+          data-bs-target="#drawerNavbarDark"
+          aria-controls="drawerNavbarDark"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <dialog
+          class="drawer drawer-end bg-body fg-body"
+          id="drawerNavbarDark"
+          aria-labelledby="drawerNavbarDarkLabel"
+        >
+          <div class="drawer-header pointer-event" style="padding: 24px">
+            <h5
+              class="drawer-title fw-bold"
+              id="drawerNavbarDarkLabel"
+              style="color: rgb(220, 62, 89); letter-spacing: 2px"
+            >
+              ELEGANCE TRIMS
+            </h5>
+
+            <button
+              type="button"
+              class="btn-close"
+              style="
+                background-color: #5b4636;
+                border-radius: 50%;
+                width: 25px;
+                height: 25px;
+                margin-left: 9rem;
+              "
+              data-bs-dismiss="drawer"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="drawer-body" style="padding: 24px">
+            <ul class="navbar-nav" style="gap: 15px">
+              <li class="nav-item">
+                <a class="nav-link active" href="index.html">Home</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="accessories.html"
+                  >Accessories_Collection</a
+                >
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">About-US</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact-US</a>
+              </li>
+            </ul>
+          </div>
+        </dialog>
+      </div>
+    </nav>
+
+    <section class="about-section">
+      <div class="about-container">
+        <div class="about-images">
+          <div class="main-img-wrap">
+            <img src="shop.png" alt="Elegance Trims Shop" />
+            <div class="float-card">
+              <div class="icon">✂️</div>
+              <div>
+                <h4>1000+ Designs</h4>
+                <p>Laces • Gota • Latkan • Pico</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="owner-img-box">
+            <img src="ibrahim.jpg" alt="Muhammad Ibrahim" />
+            <h5>Muhammad Ibrahim</h5>
+            <span>OWNER & FOUNDER</span>
+          </div>
+        </div>
+
+        <div class="about-text">
+          <span class="about-label">✦ IBRAHIM — DRESS ACCESSORIES ✦</span>
+          <h2>
+            Everything Your Dress Needs, <span>Elegance</span>
+            <em>in Every Detail.</em>
+          </h2>
+          <p class="tagline">
+            Premium Laces, Trims & Suit Decorations — All In One Place.
+          </p>
+
+          <p>
+            Welcome to <b>Elegance Trims</b>, your one-stop destination for
+            premium ladies' suit decorations and embellishments.
+          </p>
+          <p>
+            We offer a complete range of high-quality products including
+            <b>laces, trims, buttons, latkans, piping, gota</b> and all types of
+            suit decorations. We also provide expert
+            <b>Pico, Overlock & Stitching</b> services under one roof.
+          </p>
+          <p>
+            Elegance Trims is a proud <b>family business</b>, founded in
+            <b>March 2025</b> by our father, who gifted us this shop with a
+            vision of quality and trust. Our family has years of experience in
+            this field, with our uncles also working in different sectors of the
+            textile industry.
+          </p>
+
+          <div class="about-features">
+            <div class="feature"><i>✔</i> Best Quality</div>
+            <div class="feature"><i>✔</i> Beautiful Designs</div>
+            <div class="feature"><i>✔</i> Honest Prices</div>
+            <div class="feature"><i>✔</i> Pico & Stitching</div>
+          </div>
+
+          <div class="owner-row">
+            <img src="ibrahim.jpg" alt="Owner" />
+            <div>
+              <h4>Muhammad Ibrahim</h4>
+              <p>Owner & Founder - Elegance Trims</p>
+            </div>
+            <div class="sign">Ibrahim</div>
+          </div>
+
+          <div class="btn-row">
+            <a href="accessories.html" class="btn-pink">Our Accessories →</a>
+            <a href="contact.html" class="btn-gold">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="ila-footer">
+      <div class="footer-container">
+        <div class="footer-col brand-col">
+          <h2>EL..TRIMS</h2>
+          <p class="tagline">Dress Designing Essentials</p>
+          <p>
+            Everything your dress needs. Explore premium laces, threads,
+            buttons, embroidery materials and more.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+
+            <li><a href="accessories.html">Accessories</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Our Categories</h3>
+          <ul>
+            <li><a href="#">Fancy Laces</a></li>
+            <li><a href="#">Embroidery Items</a></li>
+            <li><a href="#">Dress Buttons</a></li>
+            <li><a href="#">Threads & Piping</a></li>
+            <li><a href="#">Pico Services</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact Us</h3>
+          <p>📍 Visit Our Shop</p>
+          <p>📞 +92 371 2377196</p>
+          <p>✉️ sarfarazilyas48@gmail.com</p>
+          <p>🕒 Mon - Sun: 11 AM - 10 PM</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 ILA. All Rights Reserved.</p>
+        <p>Designed with ❤️ for Muhammad Ibrahim</p>
+      </div>
+    </footer>
+  </body>
+  <script
+    type="module"
+    src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+    crossorigin="anonymous"
+  ></script>
+</html>

@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accessories| Collections</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+      crossorigin="anonymous"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #fffaf7;
+        color: #272222;
+      }
+
+      navbar {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        background-color: transparent;
+        position: fixed;
+        top: 0;
+        border-bottom: 1px solid #ccc;
+        backdrop-filter: blur(10px);
+      }
+
+      .logo h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: rgb(220, 62, 89);
+        font-weight: bold;
+      }
+      .links {
+        margin-left: 35rem;
+      }
+
+      .links a {
+        margin-left: 1rem;
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+      .ila-footer {
+        background: rgb(39, 34, 34);
+        color: #ffffff;
+        padding: 60px 7% 20px;
+        font-family: "Poppins", sans-serif;
+        margin-top: 27px;
+        font-size: 13px;
+        font-weight: bold;
+      }
+
+      .footer-container {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1.2fr 1.3fr;
+        gap: 40px;
+        max-width: 1250px;
+        margin: auto;
+      }
+
+      .footer-col h2 {
+        font-size: 40px;
+        color: #e83e60;
+        margin-bottom: 5px;
+      }
+
+      .footer-col h3 {
+        font-size: 22px;
+        font-weight: 600;
+        color: #e83e60;
+        margin-bottom: 22px;
+      }
+
+      .footer-col p {
+        font-size: 17px;
+        line-height: 1.5;
+        color: #dfd6d6;
+      }
+
+      .footer-col .tagline {
+        color: #dfd6d6;
+        font-size: 16px;
+        margin-bottom: 15px;
+      }
+
+      .footer-col ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .footer-col ul li {
+        margin-bottom: 12px;
+      }
+
+      .footer-col ul li a {
+        color: #dfd6d6;
+        text-decoration: none;
+        font-size: 17px;
+        transition: 0.3s;
+      }
+
+      .footer-col ul li a:hover {
+        color: #e83e60;
+        padding-left: 6px;
+      }
+
+      .footer-bottom {
+        max-width: 1250px;
+        margin: 45px auto 0;
+        padding-top: 20px;
+        border-top: 1px solid #66504b;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .footer-bottom p {
+        font-size: 16px;
+        color: #e83e60;
+      }
+
+      @media (max-width: 900px) {
+        .footer-container {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 550px) {
+        .ila-footer {
+          padding: 40px 6% 20px;
+        }
+
+        .footer-container {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+      .hero {
+        text-align: center;
+        padding: 65px 20px;
+        background: #fce8e9;
+      }
+
+      .hero h1 {
+        color: #e83e60;
+        font-size: 38px;
+        margin-bottom: 12px;
+      }
+
+      .hero p {
+        color: #625454;
+        font-size: 16px;
+      }
+
+      .category-nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 25px 5%;
+      }
+
+      .category-nav a {
+        text-decoration: none;
+        background: white;
+        color: #b58b22;
+        border: 1px solid #b58b22;
+        padding: 10px 17px;
+        border-radius: 25px;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      .category-nav a:hover {
+        background: #b58b22;
+        color: white;
+      }
+
+      .collection {
+        padding: 45px 7%;
+        scroll-margin-top: 30px;
+      }
+
+      .collection h2 {
+        color: #e83e60;
+        font-size: 27px;
+        margin-bottom: 10px;
+      }
+
+      .collection p {
+        color: #766969;
+        margin-bottom: 22px;
+      }
+
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 22px;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 15px #00000012;
+        text-align: center;
+        padding-bottom: 18px;
+        transition: 0.3s;
+      }
+
+      .product-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        background: #f7e9e7;
+      }
+
+      .product-card h3 {
+        color: #272222;
+        margin: 15px 8px 8px;
+        font-size: 17px;
+      }
+
+      .product-card p {
+        color: #b58b22;
+        font-size: 14px;
+        margin: 0 8px;
+      }
+
+      hr {
+        border: 0;
+        border-top: 1px solid #f0dfd9;
+        margin: 0 7%;
+      }
+
+      @media (max-width: 600px) {
+        .hero h1 {
+          font-size: 29px;
+        }
+
+        .collection {
+          padding: 35px 5%;
+        }
+
+        .products {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+
+        .product-card img {
+          height: 150px;
+        }
+
+        .product-card h3 {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav
+      class="navbar"
+      data-bs-theme="light"
+      aria-label="Elegance Trims navbar"
+      style="
+        background-color: transparent;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 10px 0;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+      "
+    >
+      <div class="container-fluid px-4 px-lg-5">
+        <a
+          class="navbar-brand fw-bold m-0"
+          href="#home"
+          style="
+            color: rgb(220, 62, 89);
+            letter-spacing: 3px;
+            font-size: 20px;
+            margin-left: 10px;
+          "
+        >
+          ELEGANCE TRIMS
+        </a>
+
+        <button
+          class="btn-icon navbar-toggler ms-auto"
+          style="
+            color: black;
+            background-color: #eeaeb1;
+            border-radius: 10%;
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+          "
+          type="button"
+          data-bs-toggle="drawer"
+          data-bs-target="#drawerNavbarDark"
+          aria-controls="drawerNavbarDark"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <dialog
+          class="drawer drawer-end bg-body fg-body"
+          id="drawerNavbarDark"
+          aria-labelledby="drawerNavbarDarkLabel"
+        >
+          <div class="drawer-header pointer-event" style="padding: 24px">
+            <h5
+              class="drawer-title fw-bold"
+              id="drawerNavbarDarkLabel"
+              style="color: rgb(220, 62, 89); letter-spacing: 2px"
+            >
+              ELEGANCE TRIMS
+            </h5>
+
+            <button
+              type="button"
+              class="btn-close"
+              style="
+                background-color: #5b4636;
+                border-radius: 50%;
+                width: 25px;
+                height: 25px;
+                margin-left: 9rem;
+              "
+              data-bs-dismiss="drawer"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="drawer-body" style="padding: 24px">
+            <ul class="navbar-nav" style="gap: 15px">
+              <li class="nav-item">
+                <a class="nav-link active" href="index.html">Home</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="accessories.html">Accessories</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">About</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact</a>
+              </li>
+            </ul>
+          </div>
+        </dialog>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <h1>Our Accessories Collections</h1>
+      <p>
+        Explore beautiful dress designing essentials at Muhammad Ibrahim Store
+      </p>
+    </section>
+
+    <div class="category-nav">
+      <a href="#laces">Fancy Laces</a>
+      <a href="#threads">Threads</a>
+      <a href="#buttons">Fancy Buttons</a>
+      <a href="#daman">Daman Collection</a>
+      <a href="#piping">Piping</a>
+      <a href="#embroidery">Embroidery</a>
+      <a href="#gota">Gota & Zari</a>
+      <a href="#pearls">Pearls & Beads</a>
+      <a href="#motifs">Motifs & Patches</a>
+      <a href="#tassels">Tassels & Latkans</a>
+      <a href="#stones">Stones & Sequins</a>
+      <a href="#ribbons">Ribbons</a>
+      <a href="#zippers">Zippers & Hooks</a>
+      <a href="#needles">Needles & Sewing</a>
+      <a href="#fabric">Fabric & Linings</a>
+      <a href="#measuring">Cutting & Measuring</a>
+    </div>
+
+    <section class="collection" id="laces">
+      <h2>Fancy Laces Collection</h2>
+      <p>Beautiful lace designs for dresses and outfits.</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://barilace.pk/wp-content/uploads/2025/11/8bb4cc0e-d385-4eda-863c-2324d752956a.jpeg"
+            alt="Fancy lace"
+          />
+          <h3>Fancy Embroidered Lace</h3>
+          <p>Contact for price</p>
+        </div>
+        <div class="product-card">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-Jrjh0iTcTTTowetPM9bViDaZKaysSJb3pyUNHP80iA&s=10"
+            alt="Golden lace"
+          />
+          <h3>Golden Lace</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="collection" id="threads">
+      <h2>Threads Collection</h2>
+      <p>Your favourite shades, all available here</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQun771wJoeFyBpH6VqJu5qVkKd27SWL31HikZ3B9l2Pg&s=10"
+            alt="Embroidery thread"
+          />
+          <h3>Embroidery Threads</h3>
+          <p>Contact for price</p>
+        </div>
+        <div class="product-card">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQztMjWpECSjKq07ruO111By9_hO7Cd5HsGHa74g8MrWQ&s=10"
+            alt="Colorful threads"
+          />
+          <h3>Colorful Threads</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="collection" id="buttons">
+      <h2>Fancy Buttons Collection</h2>
+      <p>Stylish buttons for all types of dresses.</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYwCqrUYv0xqE96ihkmdE2TNcv6vKt-Y6Vq3ZatvmGUw&s=10"
+            alt="Fancy buttons"
+          />
+          <h3>Fancy Buttons</h3>
+          <p>Contact for price</p>
+        </div>
+        <div class="product-card">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUcVNKSwDNFueMGLIf_yNxkdi7UFHLhjY63C7xChsu8w&s=10"
+            alt="Pearl buttons"
+          />
+          <h3>Pearl Buttons</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="collection" id="daman">
+      <h2>Daman Collection</h2>
+      <p>Decorative designs for beautiful dress borders.</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR7s6fkjxz5Iapqdn2AfyBOZ569RAkPJCwt6H8ZtzFVQ&s=10"
+            alt="Daman design"
+          />
+          <h3>Fancy Daman Design</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="collection" id="piping">
+      <h2>Piping Collection</h2>
+      <p>Beautiful piping for finishing dress edges.</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSQQ7aXy9_Qpru_Ywe4xI5zz7zCmDnP-EBZs8ifY572g5SpVqS8_Ok0Pam&s=10"
+            alt="Piping"
+          />
+          <h3>Fancy Piping</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="collection" id="embroidery">
+      <h2>Embroidery Materials</h2>
+      <p>Materials for creative embroidery designs.</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://simplysewingmag.com/wp-content/uploads/2026/05/baby-bonnet-daisy-embroidery-step6-e0b00d6-2.jpg"
+            alt="Embroidery material"
+          />
+          <h3>Embroidery Material</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="collection" id="gota">
+      <h2>Gota & Zari Collection</h2>
+      <p>Traditional decorative gota and zari items.</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqnPmyFfl-UtHqMG77HBHNkjjTtuWZlbleFOBqY74Vbw&s=10"
+            alt="Gota zari"
+          />
+          <h3>Gota & Zari Work</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="collection" id="pearls">
+      <h2>Pearls & Beads Collection</h2>
+      <p>Decorative pearls and beads for dress designing.</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://m.media-amazon.com/images/I/71C++fIdAhL.jpg"
+            alt="Pearls and beads"
+          />
+          <h3>Pearls & Beads</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="collection" id="motifs">
+      <h2>Motifs & Patches</h2>
+      <p>Beautiful motifs and patches for outfits.</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYjxM6Wq9EltYfBqhoXhnUhn_QUu_hViuR6dlYF7NVkw&s=10"
+            alt="Motifs and patches"
+          />
+          <h3>Decorative Motifs</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="collection" id="tassels">
+      <h2>Tassels & Latkans</h2>
+      <p>Stylish tassels and latkans for dresses.</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://m.media-amazon.com/images/I/61hbQOsYXqL._AC_UF894,1000_QL80_.jpg"
+            alt="Tassels and latkans"
+          />
+          <h3>Fancy Latkans</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="collection" id="stones">
+      <h2>Stones & Sequins</h2>
+      <p>Sparkling decorative stones and sequins.</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb14BCmqg7hANXOU9ym7Q6jzj_9nuKobD7AadF1aSa60TVeNJNO3iXf54&s=10"
+            alt="Stones and sequins"
+          />
+          <h3>Decorative Stones</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="collection" id="ribbons">
+      <h2>Ribbons Collection</h2>
+      <p>Colorful ribbons for dress decoration.</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqWYbGyRiTpKZvo47UDXQbFcVROBIFQb9QSFxCZQs88Q&s=10"
+            alt="Ribbons"
+          />
+          <h3>Fancy Ribbons</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="collection" id="zippers">
+      <h2>Zippers & Hooks</h2>
+      <p>Useful dress-making accessories and fasteners.</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://stofogstil.b-cdn.net/media/f2/47/a9/1793877587/x40003_x40023_x40509_x40514_x40522_x40524_x40533_x40535_x40537_x40540_x40541_x40583_x40662_x40710_x40711_x40743_x40789_x50018_x50028_x50030_x50101_x50110_x50112_x50121_x50138_x50184_x50185_x59333_x59335_x59336_x59342_x59344_x59372_x59387_sskit_209240.jpg?width=3000"
+            alt="Zippers and hooks"
+          />
+          <h3>Zippers & Hooks</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="collection" id="needles">
+      <h2>Needles & Sewing Items</h2>
+      <p>Essential items for stitching and sewing.</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT91T92dGMVTsB1wBnnDfoItUUeCgl5FhZ5kQnJzPVY9g&s=10"
+            alt="Sewing items"
+          />
+          <h3>Sewing Essentials</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="collection" id="fabric">
+      <h2>Fabric & Linings</h2>
+      <p>Fabric and lining essentials for dress designing.</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://www.theliningcompany.co.uk/media/images/categories/scale493x530/639_1.jpg?c=1592203916"
+            alt="Fabric and linings"
+          />
+          <h3>Fabric & Linings</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="collection" id="measuring">
+      <h2>Cutting & Measuring Items</h2>
+      <p>Helpful tools for cutting and measuring fabric.</p>
+      <div class="products">
+        <div class="product-card">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiVZwbAYzMamo8LcE4m1cvbUV-Mn4Mz4qmyW6txUBXEg&s=10"
+            alt="Measuring tools"
+          />
+          <h3>Measuring Tools</h3>
+          <p>Contact for price</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="ila-footer">
+      <div class="footer-container">
+        <div class="footer-col brand-col">
+          <h2>EL..TRIMS</h2>
+          <p class="tagline">Dress Designing Essentials</p>
+          <p>
+            Everything your dress needs. Explore premium laces, threads,
+            buttons, embroidery materials and more.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+
+            <li><a href="accessories.html">Accessories</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Our Categories</h3>
+          <ul>
+            <li><a href="#">Fancy Laces</a></li>
+            <li><a href="#">Embroidery Items</a></li>
+            <li><a href="#">Dress Buttons</a></li>
+            <li><a href="#">Threads & Piping</a></li>
+            <li><a href="#">Pico Services</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact Us</h3>
+          <p>📍 Visit Our Shop</p>
+          <p>📞 +92 371 2377196</p>
+          <p>✉️ sarfarazilyas48@gmail.com</p>
+          <p>🕒 Mon - Sun: 11 AM - 10 PM</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 ILA. All Rights Reserved.</p>
+        <p>Designed with ❤️ for Muhammad Ibrahim</p>
+      </div>
+    </footer>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
